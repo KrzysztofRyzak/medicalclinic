@@ -1,8 +1,10 @@
 package com.KrzysztofRyzak.medicalclinic.exception;
 
-public class EmailAlreadyInUseException extends RuntimeException {
+import org.springframework.http.HttpStatus;
+
+public class EmailAlreadyInUseException extends MedicalClinicException {
 
     public EmailAlreadyInUseException(String email) {
-        super("Email already in use: " + email);
+        super("Email already in use: " + email, HttpStatus.CONFLICT);
     }
 }

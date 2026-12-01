@@ -12,6 +12,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mapstruct.factory.Mappers;
 import org.mockito.Mockito;
+import org.springframework.http.HttpStatus;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -102,6 +103,19 @@ public class PatientServiceTest {
     }
 
     @Test
+    void deletePatient_PatientExists_PatientDeleted() {
+        // given
+        String email = "jan.kowalski@example.com";
+        when(patientRepository.deleteByEmail(email)).thenReturn(true);
+
+        // when
+        patientService.deletePatient(email);
+
+        // then
+        verify(patientRepository).deleteByEmail(email);
+    }
+
+    @Test
     void updatePatient_PatientExists_UpdatedPatientReturned() {
         // given
         String email = "jan.kowalski@example.com";
@@ -127,6 +141,22 @@ public class PatientServiceTest {
     }
 
     @Test
+    void changePassword_PatientExists_PasswordChanged() {
+        // given
+        Patient patient = new Patient("jan.kowalski@example.com", "Password123!",
+                "ABC123456", "Jan", "Kowalski", "123456789",
+                LocalDate.of(1995, 5, 15));
+        ChangePasswordCommand changePasswordCommand = new ChangePasswordCommand("NewPassword456!");
+        when(patientRepository.findByEmail(patient.getEmail())).thenReturn(Optional.of(patient));
+
+        // when
+        patientService.changePassword(patient.getEmail(), changePasswordCommand);
+
+        // then
+        Assertions.assertEquals(changePasswordCommand.newPassword(), patient.getPassword());
+    }
+
+    @Test
     void getPatientByEmail_PatientDoesNotExist_PatientNotFoundExceptionThrown() {
         // given
         String email = "jan.kowalski@example.com";
@@ -137,6 +167,7 @@ public class PatientServiceTest {
                 () -> patientService.getPatientByEmail(email));
         Assertions.assertEquals("Patient not found with email: " + email,
                 exception.getMessage());
+        Assertions.assertEquals(HttpStatus.NOT_FOUND, exception.getStatus());
     }
 
     @Test
@@ -154,19 +185,23 @@ public class PatientServiceTest {
                 () -> patientService.addPatient(patient));
         Assertions.assertEquals("Email already in use: " + patient.getEmail(),
                 exception.getMessage());
+        Assertions.assertEquals(HttpStatus.CONFLICT, exception.getStatus());
     }
 
     @Test
-    void deletePatient_PatientExists_PatientDeleted() {
+    void deletePatient_PatientDoesNotExist_PatientNotFoundExceptionThrown() {
         // given
         String email = "jan.kowalski@example.com";
-        when(patientRepository.deleteByEmail(email)).thenReturn(true);
+        when(patientRepository.deleteByEmail(email)).thenReturn(false);
 
-        // when
-        patientService.deletePatient(email);
+        // when & then
+        PatientNotFoundException exception = Assertions.assertThrows(
+                PatientNotFoundException.class,
+                () -> patientService.deletePatient(email));
 
-        // then
-        verify(patientRepository).deleteByEmail(email);
+        Assertions.assertEquals("Patient not found with email: " + email,
+                exception.getMessage());
+        Assertions.assertEquals(HttpStatus.NOT_FOUND, exception.getStatus());
     }
 
     @Test
@@ -186,6 +221,7 @@ public class PatientServiceTest {
 
         Assertions.assertEquals("Patient not found with email: " + email,
                 exception.getMessage());
+        Assertions.assertEquals(HttpStatus.NOT_FOUND, exception.getStatus());
     }
 
     @Test
@@ -203,5 +239,6 @@ public class PatientServiceTest {
 
         Assertions.assertEquals("Patient not found with email: " + email,
                 exception.getMessage());
+        Assertions.assertEquals(HttpStatus.NOT_FOUND, exception.getStatus());
     }
 }
