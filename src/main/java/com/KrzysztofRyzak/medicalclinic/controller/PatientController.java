@@ -1,6 +1,6 @@
 package com.KrzysztofRyzak.medicalclinic.controller;
 
-import com.KrzysztofRyzak.medicalclinic.ChangePasswordCommand;
+import com.KrzysztofRyzak.medicalclinic.CreatePatientCommand;
 import com.KrzysztofRyzak.medicalclinic.dto.PatientDto;
 import com.KrzysztofRyzak.medicalclinic.model.Patient;
 import com.KrzysztofRyzak.medicalclinic.service.PatientService;
@@ -30,8 +30,8 @@ public class PatientController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public PatientDto addPatient(@RequestBody Patient patient) {
-        return service.addPatient(patient);
+    public PatientDto addPatient(@RequestBody CreatePatientCommand command) {
+        return service.addPatient(command);
     }
 
     @DeleteMapping("/{email}")
@@ -41,18 +41,9 @@ public class PatientController {
     }
 
     @PutMapping("/{email}")
-    public PatientDto updatePatient(
-            @PathVariable String email,
-            @RequestBody Patient updatedPatient) {
+    public PatientDto updatePatient(@PathVariable String email, @RequestBody Patient updatedPatient) {
         return service.updatePatient(email, updatedPatient);
     }
 
-    @PatchMapping("/{email}/password")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void changePassword(
-            @PathVariable String email,
-            @RequestBody ChangePasswordCommand changePasswordCommand) {
-        service.changePassword(email, changePasswordCommand);
-    }
 }
 
