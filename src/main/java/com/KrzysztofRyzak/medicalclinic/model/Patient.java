@@ -1,21 +1,27 @@
 package com.KrzysztofRyzak.medicalclinic.model;
 
+import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDate;
 
+@Entity
+@Table(name = "patient")
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
 @EqualsAndHashCode
-
 public class Patient {
-    private String email;
-    private String password;
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
     private String idCardNo;
-    private String firstName;
-    private String lastName;
-    private String phoneNumber;
     private LocalDate birthday;
+
+    @OneToOne(optional = false)
+    @JoinColumn(name = "user_id", nullable = false, unique = true)
+    private User user;
 }
