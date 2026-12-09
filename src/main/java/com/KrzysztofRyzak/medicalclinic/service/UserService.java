@@ -1,6 +1,6 @@
 package com.KrzysztofRyzak.medicalclinic.service;
 
-import com.KrzysztofRyzak.medicalclinic.ChangePasswordCommand;
+import com.KrzysztofRyzak.medicalclinic.command.ChangePasswordCommand;
 import com.KrzysztofRyzak.medicalclinic.dto.UserDto;
 import com.KrzysztofRyzak.medicalclinic.exception.EmailAlreadyInUseException;
 import com.KrzysztofRyzak.medicalclinic.exception.UserHasPatientException;

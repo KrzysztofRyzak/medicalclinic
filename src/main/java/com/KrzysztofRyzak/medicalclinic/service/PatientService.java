@@ -1,6 +1,6 @@
 package com.KrzysztofRyzak.medicalclinic.service;
 
-import com.KrzysztofRyzak.medicalclinic.CreatePatientCommand;
+import com.KrzysztofRyzak.medicalclinic.command.CreatePatientCommand;
 import com.KrzysztofRyzak.medicalclinic.dto.PatientDto;
 import com.KrzysztofRyzak.medicalclinic.exception.PatientAlreadyExistsException;
 import com.KrzysztofRyzak.medicalclinic.exception.PatientNotFoundException;

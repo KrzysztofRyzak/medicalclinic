@@ -1,6 +1,6 @@
 package com.KrzysztofRyzak.medicalclinic.controller;
 
-import com.KrzysztofRyzak.medicalclinic.ChangePasswordCommand;
+import com.KrzysztofRyzak.medicalclinic.command.ChangePasswordCommand;
 import com.KrzysztofRyzak.medicalclinic.dto.UserDto;
 import com.KrzysztofRyzak.medicalclinic.model.User;
 import com.KrzysztofRyzak.medicalclinic.service.UserService;

@@ -1,4 +1,4 @@
-package com.KrzysztofRyzak.medicalclinic;
+package com.KrzysztofRyzak.medicalclinic.command;
 
 import java.time.LocalDate;
 
